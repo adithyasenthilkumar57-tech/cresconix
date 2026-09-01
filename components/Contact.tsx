@@ -6,7 +6,7 @@ import { Send, CheckCircle, Loader2, Calendar, ArrowRight, MessageSquare, Phone 
 
 // ─── CONFIGURATION ────────────────────────────────────────────────────────────
 // 1. Replace with your Google Apps Script Web App URL (see GOOGLE_SHEETS_SETUP.md)
-const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec";
+const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbzK-zP3RAseRLLZujVUnD7MzKbN3Ld8UtG4xDD4lPLc5PFGMvl9MRMMveVH37LbmYdr/exec";
 
 // 2. Your Google Calendar Appointment Scheduling link
 //    Steps: calendar.google.com → + Create → Appointment schedule → Copy booking page link
