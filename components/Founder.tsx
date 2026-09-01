@@ -4,7 +4,7 @@ import AnimatedSection from "./ui/AnimatedSection";
 import { ExternalLink, Code2, Brain } from "lucide-react";
 
 // Update this with your actual portfolio2 Vercel URL
-const PORTFOLIO_URL = "https://portfolio-website-ten-sigma-61.vercel.app/";
+const PORTFOLIO_URL = "https://adithyasenthilkumar57-tech.github.io/portfolio2/";
 
 export default function Founder() {
   return (

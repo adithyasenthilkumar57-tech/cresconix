@@ -58,11 +58,17 @@ export default function Navbar() {
           <a
             href="#"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="flex items-center gap-2 group"
+            className="flex items-center gap-2.5 group"
           >
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white font-black text-sm shadow-lg shadow-blue-500/30 group-hover:shadow-blue-500/50 transition-shadow">
-              C
-            </div>
+            {/* Real CRESCONIX logo mark */}
+            <img
+              src="/logo.jpg"
+              alt="CRESCONIX logo"
+              width={36}
+              height={36}
+              className="rounded-lg object-cover group-hover:opacity-90 transition-opacity shadow-lg"
+              style={{ boxShadow: "0 0 16px rgba(0,200,200,0.25)" }}
+            />
             <span
               className="text-lg font-black tracking-tight"
               style={{ color: "var(--text-primary)" }}

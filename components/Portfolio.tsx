@@ -123,7 +123,7 @@ const projects = [
     gradient: "from-pink-600/30 to-rose-800/30",
     accent: "#ec4899",
     tag: "Portfolio",
-    link: "https://portfolio-website-ten-sigma-61.vercel.app/",
+    link: "https://adithyasenthilkumar57-tech.github.io/portfolio2/",
     emoji: "🎨",
     isPortfolio: true,
   },

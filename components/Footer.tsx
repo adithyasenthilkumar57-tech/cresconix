@@ -102,10 +102,15 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-10">
           {/* Brand */}
           <div className="md:col-span-1">
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white font-black text-sm shadow-lg shadow-blue-500/30">
-                C
-              </div>
+            <div className="flex items-center gap-2.5 mb-4">
+              <img
+                src="/logo.jpg"
+                alt="CRESCONIX logo"
+                width={32}
+                height={32}
+                className="rounded-lg object-cover shadow-lg"
+                style={{ boxShadow: "0 0 12px rgba(0,200,200,0.2)" }}
+              />
               <span
                 className="text-lg font-black tracking-tight"
                 style={{ color: "var(--text-primary)" }}
