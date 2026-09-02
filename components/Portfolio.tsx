@@ -1,183 +1,59 @@
-"use client";
-
+// Server Component — reads projects.yaml at build time
 import AnimatedSection from "./ui/AnimatedSection";
+import ScrollToContact from "./ui/ScrollToContact";
 import { ExternalLink, Globe, User } from "lucide-react";
+import { loadProjects, type Project } from "@/lib/projects";
 
-// ─── REAL PROJECTS WITH LIVE VERCEL LINKS ────────────────────────────────────
-const projects = [
-  {
-    title: "HealixAI",
-    category: "AI Health Platform",
-    description:
-      "AI-powered health assistant with intelligent symptom analysis, personalised wellness insights, and smart consultation flow.",
-    gradient: "from-emerald-600/30 to-teal-800/30",
-    accent: "#10b981",
-    tag: "HealthTech",
-    link: "https://healixai-phi.vercel.app/",
-    emoji: "🏥",
-  },
-  {
-    title: "EduHubX",
-    category: "Education Platform",
-    description:
-      "Modern online learning platform with course management, student dashboards, and interactive progress tracking.",
-    gradient: "from-blue-600/30 to-indigo-800/30",
-    accent: "#3b82f6",
-    tag: "EdTech",
-    link: "https://eduhubx-theta.vercel.app/",
-    emoji: "📚",
-  },
-  {
-    title: "Titan",
-    category: "Business Website",
-    description:
-      "Bold, premium business website with immersive animations, strong brand identity, and clear conversion funnels.",
-    gradient: "from-violet-600/30 to-purple-800/30",
-    accent: "#8b5cf6",
-    tag: "Business",
-    link: "https://titan-alpha-nine.vercel.app/",
-    emoji: "⚡",
-  },
-  {
-    title: "Café Model",
-    category: "Restaurant & Café",
-    description:
-      "Warm, inviting café website with digital menu, online reservations, and beautiful food photography integration.",
-    gradient: "from-amber-600/30 to-orange-800/30",
-    accent: "#f59e0b",
-    tag: "Hospitality",
-    link: "https://cafemodel.vercel.app/",
-    emoji: "☕",
-  },
-  {
-    title: "E-commerce Store",
-    category: "E-commerce",
-    description:
-      "Full-featured online store with product filters, cart, secure checkout, and mobile-first responsive design.",
-    gradient: "from-cyan-600/30 to-blue-800/30",
-    accent: "#06b6d4",
-    tag: "Retail",
-    link: "https://ecommerce-adi-alpha.vercel.app/",
-    emoji: "🛒",
-  },
-  {
-    title: "Agriculture Platform",
-    category: "Web Application",
-    description:
-      "Modern agriculture management platform connecting farmers with markets, resources, and real-time data insights.",
-    gradient: "from-green-600/30 to-emerald-800/30",
-    accent: "#22c55e",
-    tag: "AgriTech",
-    link: "https://agriculture2-696a.vercel.app/",
-    emoji: "🌾",
-  },
-  {
-    title: "FLR Studio",
-    category: "Business / Landing Page",
-    description:
-      "High-impact business landing page with premium design, smooth animations, and strong conversion-focused layout.",
-    gradient: "from-rose-600/30 to-pink-800/30",
-    accent: "#f43f5e",
-    tag: "Business",
-    link: "https://flr-rouge.vercel.app/",
-    emoji: "🚀",
-  },
-  {
-    title: "WhatsApp Automation",
-    category: "Automation Tool",
-    description:
-      "WhatsApp CRM & automation platform for businesses — streamline customer communication and scale operations.",
-    gradient: "from-green-700/30 to-teal-800/30",
-    accent: "#25d366",
-    tag: "Automation",
-    link: "https://whatsapp-automation-five-alpha.vercel.app/",
-    emoji: "💬",
-  },
-  {
-    title: "Fitness Studio Website",
-    category: "Business Website",
-    description:
-      "Premium fitness studio website with class schedules, trainer profiles, and a seamless booking experience.",
-    gradient: "from-orange-600/30 to-red-800/30",
-    accent: "#f97316",
-    tag: "Fitness",
-    link: "https://website-gules-pi-63.vercel.app/",
-    emoji: "💪",
-  },
-  {
-    title: "AI Portfolio",
-    category: "Portfolio Website",
-    description:
-      "Futuristic AI-powered developer portfolio showcasing projects, skills, and professional experience with stunning UI.",
-    gradient: "from-indigo-600/30 to-blue-800/30",
-    accent: "#6366f1",
-    tag: "Portfolio",
-    link: "https://ai-portfolio-f3r7.vercel.app/",
-    emoji: "🤖",
-  },
-  {
-    title: "Personal Portfolio",
-    category: "Portfolio Website",
-    description:
-      "Sleek, modern developer portfolio — the work behind CRESCONIX. Clean design, real projects, real story.",
-    gradient: "from-pink-600/30 to-rose-800/30",
-    accent: "#ec4899",
-    tag: "Portfolio",
-    link: "https://adithyasenthilkumar57-tech.github.io/portfolio2/",
-    emoji: "🎨",
-    isPortfolio: true,
-  },
-];
-
+// ─── Card ─────────────────────────────────────────────────────────────────────
 function PortfolioCard({
   project,
   index,
 }: {
-  project: (typeof projects)[0];
+  project: Project;
   index: number;
 }) {
   return (
     <AnimatedSection delay={index * 0.06}>
-      <div
-        className="group glass rounded-2xl overflow-hidden h-full flex flex-col transition-all duration-300 hover:-translate-y-2 cursor-default"
-        onMouseEnter={(e) => {
-          (e.currentTarget as HTMLDivElement).style.boxShadow = `0 20px 60px ${project.accent}22`;
-          (e.currentTarget as HTMLDivElement).style.borderColor = `${project.accent}35`;
-        }}
-        onMouseLeave={(e) => {
-          (e.currentTarget as HTMLDivElement).style.boxShadow = "";
-          (e.currentTarget as HTMLDivElement).style.borderColor = "";
-        }}
+      <a
+        href={project.link}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group glass rounded-2xl overflow-hidden h-full flex flex-col
+                   transition-all duration-300 hover:-translate-y-1 active:scale-[0.98]
+                   focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400
+                   cursor-pointer no-underline"
         id={`portfolio-card-${index}`}
+        aria-label={`Open ${project.title} – ${project.category}`}
       >
-        {/* Preview Area */}
+        {/* ── Preview Area ──────────────────────────────── */}
         <div
-          className={`relative h-44 bg-gradient-to-br ${project.gradient} flex items-center justify-center overflow-hidden flex-shrink-0`}
+          className={`relative h-36 sm:h-44 bg-gradient-to-br ${project.gradient}
+                      flex items-center justify-center overflow-hidden flex-shrink-0`}
         >
           {/* Grid overlay */}
           <div className="absolute inset-0 grid-bg opacity-60" />
 
           {/* Browser chrome mockup */}
-          <div className="relative z-10 glass rounded-xl p-4 w-4/5 shadow-2xl">
-            <div className="flex items-center gap-1.5 mb-3">
+          <div className="relative z-10 glass rounded-xl p-3 sm:p-4 w-4/5 shadow-2xl">
+            <div className="flex items-center gap-1.5 mb-2 sm:mb-3">
               <div className="w-2 h-2 rounded-full bg-red-400/70" />
               <div className="w-2 h-2 rounded-full bg-yellow-400/70" />
               <div className="w-2 h-2 rounded-full bg-green-400/70" />
               <div
-                className="flex-1 h-3 rounded-full ml-2"
+                className="flex-1 h-2 sm:h-3 rounded-full ml-2"
                 style={{ background: `${project.accent}20` }}
               />
             </div>
-            <div className="space-y-2">
-              <div className="h-2 rounded-full w-3/4" style={{ background: `${project.accent}35` }} />
-              <div className="h-2 rounded-full w-full"  style={{ background: `${project.accent}18` }} />
-              <div className="h-2 rounded-full w-2/3"  style={{ background: `${project.accent}18` }} />
-              <div className="h-2 rounded-full w-5/6"  style={{ background: `${project.accent}10` }} />
+            <div className="space-y-1.5 sm:space-y-2">
+              <div className="h-1.5 sm:h-2 rounded-full w-3/4" style={{ background: `${project.accent}35` }} />
+              <div className="h-1.5 sm:h-2 rounded-full w-full"  style={{ background: `${project.accent}18` }} />
+              <div className="h-1.5 sm:h-2 rounded-full w-2/3"  style={{ background: `${project.accent}18` }} />
+              <div className="h-1.5 sm:h-2 rounded-full w-5/6"  style={{ background: `${project.accent}10` }} />
             </div>
           </div>
 
           {/* Emoji accent */}
-          <div className="absolute bottom-2 left-3 text-2xl opacity-40 group-hover:opacity-70 transition-opacity select-none">
+          <div className="absolute bottom-2 left-3 text-xl sm:text-2xl opacity-40 group-hover:opacity-70 transition-opacity select-none">
             {project.emoji}
           </div>
 
@@ -191,7 +67,9 @@ function PortfolioCard({
 
           {/* Category tag */}
           <div
-            className="absolute top-3 right-3 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full"
+            className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3
+                       text-[9px] sm:text-[10px] font-bold uppercase tracking-wider
+                       px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full"
             style={{
               background: `${project.accent}22`,
               color: project.accent,
@@ -202,73 +80,77 @@ function PortfolioCard({
           </div>
 
           {/* Portfolio badge */}
-          {"isPortfolio" in project && project.isPortfolio && (
-            <div className="absolute top-3 left-3 flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-pink-500/20 text-pink-300 border border-pink-500/30">
-              <User size={9} />
+          {project.isPortfolio && (
+            <div className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 flex items-center gap-1
+                            text-[9px] sm:text-[10px] font-bold uppercase tracking-wider
+                            px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full
+                            bg-pink-500/20 text-pink-300 border border-pink-500/30">
+              <User size={8} />
               My Portfolio
             </div>
           )}
         </div>
 
-        {/* Card Content */}
-        <div className="p-5 flex flex-col gap-2 flex-1">
+        {/* ── Card Content ──────────────────────────────── */}
+        <div className="p-4 sm:p-5 flex flex-col gap-2 flex-1">
           <div className="flex items-start justify-between gap-2">
-            <div>
+            <div className="min-w-0">
               <div
-                className="text-xs font-semibold uppercase tracking-wider mb-1"
+                className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider mb-0.5 sm:mb-1 truncate"
                 style={{ color: "var(--text-muted)" }}
               >
                 {project.category}
               </div>
               <h3
-                className="font-bold text-base transition-colors"
+                className="font-bold text-sm sm:text-base transition-colors leading-snug"
                 style={{ color: "var(--text-primary)" }}
               >
                 {project.title}
               </h3>
             </div>
-            <a
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-shrink-0 w-8 h-8 glass rounded-lg flex items-center justify-center transition-all hover:scale-110"
+
+            {/* Decorative external-link icon */}
+            <div
+              className="flex-shrink-0 w-7 h-7 sm:w-8 sm:h-8 glass rounded-lg flex items-center justify-center transition-all group-hover:scale-110"
               style={{ color: "var(--text-muted)" }}
-              aria-label={`View ${project.title} live`}
+              aria-hidden="true"
             >
-              <ExternalLink size={13} />
-            </a>
+              <ExternalLink size={12} />
+            </div>
           </div>
 
           <p
-            className="text-xs leading-relaxed"
+            className="text-xs leading-relaxed line-clamp-3"
             style={{ color: "var(--text-muted)" }}
           >
             {project.description}
           </p>
 
-          {/* Live site link */}
-          <a
-            href={project.link}
-            target="_blank"
-            rel="noopener noreferrer"
+          {/* "View Live" row */}
+          <div
             className="mt-auto pt-3 flex items-center gap-1.5 text-xs font-semibold transition-all group-hover:gap-2.5"
             style={{ color: project.accent }}
+            aria-hidden="true"
           >
             <Globe size={11} />
             View Live Site
             <ExternalLink size={10} className="opacity-70" />
-          </a>
+          </div>
         </div>
-      </div>
+      </a>
     </AnimatedSection>
   );
 }
 
+// ─── Section ──────────────────────────────────────────────────────────────────
 export default function Portfolio() {
+  const projects = loadProjects();
+
   return (
     <section id="portfolio" className="section">
       <div className="container">
-        <div className="text-center mb-14">
+        {/* Header */}
+        <div className="text-center mb-10 sm:mb-14">
           <AnimatedSection>
             <span className="section-label">Our Work</span>
           </AnimatedSection>
@@ -278,41 +160,31 @@ export default function Portfolio() {
               style={{ color: "var(--text-primary)" }}
             >
               Sites We&apos;ve{" "}
-              <span className="gradient-text">Built & Launched</span>
+              <span className="gradient-text">Built &amp; Launched</span>
             </h2>
           </AnimatedSection>
           <AnimatedSection delay={0.2}>
             <p
-              className="text-lg max-w-xl mx-auto mt-4 flex items-center justify-center gap-2"
+              className="text-base sm:text-lg max-w-xl mx-auto mt-4 flex items-center justify-center gap-2"
               style={{ color: "var(--text-muted)" }}
             >
-              <Globe size={16} className="text-blue-400" />
+              <Globe size={16} className="text-blue-400 flex-shrink-0" />
               Real projects. Real businesses. Real results.
             </p>
           </AnimatedSection>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {/* Grid — 1 col mobile, 2 col tablet, 3 col desktop */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
           {projects.map((project, i) => (
             <PortfolioCard key={project.title} project={project} index={i} />
           ))}
         </div>
 
+        {/* Footer CTA */}
         <AnimatedSection delay={0.3}>
-          <div className="text-center mt-10">
-            <p className="text-sm" style={{ color: "var(--text-muted)" }}>
-              Every project is designed from scratch for your specific brand.{" "}
-              <button
-                onClick={() =>
-                  document
-                    .querySelector("#contact")
-                    ?.scrollIntoView({ behavior: "smooth" })
-                }
-                className="underline underline-offset-2 hover:text-blue-400 transition-colors"
-              >
-                Let&apos;s build yours →
-              </button>
-            </p>
+          <div className="text-center mt-8 sm:mt-10 px-4">
+            <ScrollToContact />
           </div>
         </AnimatedSection>
       </div>

@@ -1,0 +1,137 @@
+# ─── Portfolio Projects ────────────────────────────────────────────────────────
+# Edit this file to add, remove or reorder projects.
+# Each project will automatically appear in the Portfolio section.
+#
+# Fields:
+#   title       – Display name of the project
+#   category    – Sub-label shown in the card header
+#   description – Short paragraph (1–2 sentences) describing the project
+#   gradient    – Tailwind gradient classes for the card preview area
+#   accent      – Hex colour used for glow, tags, and "View Live" link
+#   tag         – Industry tag displayed on the card badge
+#   link        – Live URL of the deployed project
+#   emoji       – Visual accent shown in the preview area
+#   isPortfolio – (optional) Set to true to show the "My Portfolio" badge
+
+projects:
+  - title: HealixAI
+    category: AI Health Platform
+    description: >
+      AI-powered health assistant with intelligent symptom analysis,
+      personalised wellness insights, and smart consultation flow.
+    gradient: from-emerald-600/30 to-teal-800/30
+    accent: "#10b981"
+    tag: HealthTech
+    link: https://healixai-phi.vercel.app/
+    emoji: "🏥"
+
+  - title: EduHubX
+    category: Education Platform
+    description: >
+      Modern online learning platform with course management, student
+      dashboards, and interactive progress tracking.
+    gradient: from-blue-600/30 to-indigo-800/30
+    accent: "#3b82f6"
+    tag: EdTech
+    link: https://eduhubx-theta.vercel.app/
+    emoji: "📚"
+
+  - title: Titan
+    category: Business Website
+    description: >
+      Bold, premium business website with immersive animations, strong brand
+      identity, and clear conversion funnels.
+    gradient: from-violet-600/30 to-purple-800/30
+    accent: "#8b5cf6"
+    tag: Business
+    link: https://titan-alpha-nine.vercel.app/
+    emoji: "⚡"
+
+  - title: Café Model
+    category: Restaurant & Café
+    description: >
+      Warm, inviting café website with digital menu, online reservations, and
+      beautiful food photography integration.
+    gradient: from-amber-600/30 to-orange-800/30
+    accent: "#f59e0b"
+    tag: Hospitality
+    link: https://cafemodel.vercel.app/
+    emoji: "☕"
+
+  - title: E-commerce Store
+    category: E-commerce
+    description: >
+      Full-featured online store with product filters, cart, secure checkout,
+      and mobile-first responsive design.
+    gradient: from-cyan-600/30 to-blue-800/30
+    accent: "#06b6d4"
+    tag: Retail
+    link: https://ecommerce-adi-alpha.vercel.app/
+    emoji: "🛒"
+
+  - title: Agriculture Platform
+    category: Web Application
+    description: >
+      Modern agriculture management platform connecting farmers with markets,
+      resources, and real-time data insights.
+    gradient: from-green-600/30 to-emerald-800/30
+    accent: "#22c55e"
+    tag: AgriTech
+    link: https://agriculture2-696a.vercel.app/
+    emoji: "🌾"
+
+  - title: FLR Studio
+    category: Business / Landing Page
+    description: >
+      High-impact business landing page with premium design, smooth animations,
+      and strong conversion-focused layout.
+    gradient: from-rose-600/30 to-pink-800/30
+    accent: "#f43f5e"
+    tag: Business
+    link: https://flr-rouge.vercel.app/
+    emoji: "🚀"
+
+  - title: WhatsApp Automation
+    category: Automation Tool
+    description: >
+      WhatsApp CRM & automation platform for businesses — streamline customer
+      communication and scale operations.
+    gradient: from-green-700/30 to-teal-800/30
+    accent: "#25d366"
+    tag: Automation
+    link: https://whatsapp-automation-five-alpha.vercel.app/
+    emoji: "💬"
+
+  - title: Fitness Studio Website
+    category: Business Website
+    description: >
+      Premium fitness studio website with class schedules, trainer profiles, and
+      a seamless booking experience.
+    gradient: from-orange-600/30 to-red-800/30
+    accent: "#f97316"
+    tag: Fitness
+    link: https://website-gules-pi-63.vercel.app/
+    emoji: "💪"
+
+  - title: AI Portfolio
+    category: Portfolio Website
+    description: >
+      Futuristic AI-powered developer portfolio showcasing projects, skills, and
+      professional experience with stunning UI.
+    gradient: from-indigo-600/30 to-blue-800/30
+    accent: "#6366f1"
+    tag: Portfolio
+    link: https://ai-portfolio-f3r7.vercel.app/
+    emoji: "🤖"
+
+  - title: Personal Portfolio
+    category: Portfolio Website
+    description: >
+      Sleek, modern developer portfolio — the work behind CRESCONIX. Clean
+      design, real projects, real story.
+    gradient: from-pink-600/30 to-rose-800/30
+    accent: "#ec4899"
+    tag: Portfolio
+    link: https://adithyasenthilkumar57-tech.github.io/portfolio2/
+    emoji: "🎨"
+    isPortfolio: true
