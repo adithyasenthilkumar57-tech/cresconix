@@ -1,98 +1,103 @@
 "use client";
 
+import Link from "next/link";
 import AnimatedSection from "./ui/AnimatedSection";
-import { ExternalLink, Code2, Brain } from "lucide-react";
+import { ExternalLink, Code2, ArrowUpRight, Cpu } from "lucide-react";
 
-// Update this with your actual portfolio2 Vercel URL
 const PORTFOLIO_URL = "https://adithyasenthilkumar57-tech.github.io/portfolio2/";
 
 export default function Founder() {
   return (
     <section id="founder" className="section-sm">
       <div className="container">
-        <div className="divider mb-16" />
+        <div className="divider mb-14" />
 
         <AnimatedSection>
           <div
-            className="max-w-3xl mx-auto glass rounded-3xl p-8 md:p-12 text-center relative overflow-hidden"
+            className="surface-card rounded-2xl p-7 sm:p-10 md:p-12 relative overflow-hidden"
+            style={{ borderColor: "var(--border-strong)" }}
           >
-            {/* Background glow */}
             <div
               className="absolute inset-0 pointer-events-none"
               style={{
                 background:
-                  "radial-gradient(ellipse at 50% 0%, rgba(59,130,246,0.08) 0%, transparent 70%)",
+                  "radial-gradient(ellipse 65% 55% at 85% 15%, rgba(59, 130, 246, 0.09) 0%, transparent 70%)",
               }}
             />
 
-            <div className="relative z-10">
-              {/* Avatar */}
-              <div className="relative inline-block mb-6">
-                <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white text-3xl font-black shadow-xl shadow-blue-500/25 mx-auto">
-                  A
-                </div>
-                <div className="absolute -bottom-1.5 -right-1.5 w-7 h-7 rounded-lg bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center">
-                  <Brain size={13} className="text-white" />
+            <div className="relative z-10 grid md:grid-cols-12 gap-8 items-center">
+              <div className="md:col-span-8">
+                <span className="section-label">
+                  <Cpu size={13} />
+                  Founder-Led Studio
+                </span>
+                <h2
+                  className="heading-md mt-1 mb-1"
+                  style={{ color: "var(--text-primary)" }}
+                >
+                  Adithya Senthilkumar
+                </h2>
+                <p
+                  className="font-mono-label text-xs uppercase tracking-wider mb-4"
+                  style={{ color: "var(--accent-blue-l)" }}
+                >
+                  Founder &amp; Lead Developer • AI &amp; ML Engineer
+                </p>
+                <p
+                  className="text-sm sm:text-base leading-relaxed max-w-2xl mb-6"
+                  style={{ color: "var(--text-muted)" }}
+                >
+                  Computer Science (Artificial Intelligence &amp; Machine Learning)
+                  engineer building modern websites, full-stack applications, and
+                  automation systems. With CRESCONIX, you work directly with the
+                  builder architecting your interface, backend integrations, and AI
+                  capabilities.
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {[
+                    "Web Engineering",
+                    "UI/UX Systems",
+                    "AI & ML Solutions",
+                    "Business Automation",
+                  ].map((skill) => (
+                    <span
+                      key={skill}
+                      className="font-mono-label text-xs px-3 py-1.5 rounded-lg border"
+                      style={{
+                        color: "var(--text-secondary)",
+                        borderColor: "var(--border)",
+                        background: "var(--bg-elevated)",
+                      }}
+                    >
+                      {skill}
+                    </span>
+                  ))}
                 </div>
               </div>
 
-              {/* Label */}
-              <span className="section-label mb-4">Built by a Builder</span>
-
-              {/* Name & Role */}
-              <h2 className="heading-md mt-3 mb-1" style={{ color: "var(--text-primary)" }}>
-                Adithya Senthilkumar
-              </h2>
-              <p
-                className="text-sm font-semibold uppercase tracking-wider mb-5"
-                style={{ color: "var(--text-muted)" }}
-              >
-                Founder & Lead Developer
-              </p>
-
-              {/* Bio */}
-              <p
-                className="leading-relaxed max-w-lg mx-auto text-base mb-8"
-                style={{ color: "var(--text-muted)" }}
-              >
-                A Computer Science (AI & ML) engineer building premium websites and
-                automation tools for businesses worldwide. CRESCONIX is led founder-first
-                — you work directly with the person who designs and builds your site.
-              </p>
-
-              {/* Badges */}
-              <div className="flex flex-wrap justify-center gap-3 mb-8">
-                {["Web Design", "Frontend Dev", "AI & ML", "Automation"].map((skill) => (
-                  <span
-                    key={skill}
-                    className="text-xs font-semibold glass rounded-full px-3 py-1.5"
-                    style={{ color: "var(--text-muted)" }}
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-
-              {/* CTA — links to portfolio2 */}
-              <div className="flex flex-col sm:flex-row gap-3 justify-center">
+              <div className="md:col-span-4 flex flex-col sm:flex-row md:flex-col gap-3 md:items-end justify-center">
+                <Link
+                  href="/projects/adithya-portfolio"
+                  className="btn-primary justify-center text-sm w-full md:w-auto"
+                >
+                  <Code2 size={16} />
+                  <span>View Portfolio Case Study</span>
+                  <ArrowUpRight size={15} />
+                </Link>
                 <a
                   href={PORTFOLIO_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-secondary text-sm inline-flex items-center gap-2"
+                  className="btn-secondary justify-center text-sm w-full md:w-auto"
                   id="founder-portfolio-link"
-                  style={{ padding: "0.625rem 1.25rem" }}
                 >
-                  <Code2 size={15} />
-                  View My Portfolio
-                  <ExternalLink size={12} className="opacity-60" />
+                  <span>Visit Live Portfolio</span>
+                  <ExternalLink size={14} />
                 </a>
               </div>
             </div>
           </div>
         </AnimatedSection>
-
-        <div className="divider mt-16" />
       </div>
     </section>
   );

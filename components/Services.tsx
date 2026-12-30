@@ -1,165 +1,202 @@
 "use client";
 
 import AnimatedSection from "./ui/AnimatedSection";
-import { Monitor, MousePointerClick, ShoppingCart, RefreshCw, Bot } from "lucide-react";
+import {
+  Globe,
+  AppWindow,
+  BrainCircuit,
+  Workflow,
+  BotMessageSquare,
+  Wrench,
+  Check,
+} from "lucide-react";
 
 interface Service {
   icon: React.ElementType;
+  number: string;
   title: string;
   description: string;
-  tags: string[];
-  primary: boolean;
+  capabilities: string[];
   accent: string;
-  iconBg: string;
 }
 
 const services: Service[] = [
   {
-    icon: Monitor,
-    title: "Business Websites",
+    icon: Globe,
+    number: "01",
+    title: "Website Development",
     description:
-      "Custom-designed, fully responsive websites for local and global businesses, built from scratch to match your brand and convert visitors.",
-    tags: ["Custom Design", "Responsive", "SEO-Ready"],
-    primary: true,
-    accent: "from-blue-500 to-blue-600",
-    iconBg: "#0d0d14",
+      "Fast, mobile-ready websites engineered around brand credibility, search visibility, and clear visitor conversion paths—never off-the-shelf templates.",
+    capabilities: [
+      "Custom responsive UI architecture",
+      "Technical SEO & structured metadata",
+      "High-speed rendering & clean semantics",
+      "Conversion-focused landing pages",
+    ],
+    accent: "#3b82f6",
   },
   {
-    icon: MousePointerClick,
-    title: "Landing Pages",
+    icon: AppWindow,
+    number: "02",
+    title: "Web Application Development",
     description:
-      "High-conversion single pages for campaigns, product launches, or lead generation — designed to get results.",
-    tags: ["High Conversion", "A/B Ready", "Fast"],
-    primary: true,
-    accent: "from-indigo-500 to-purple-600",
-    iconBg: "#0d0d14",
+      "Full-stack web platforms, interactive dashboards, booking engines, and custom storefronts built with modern frameworks and structured databases.",
+    capabilities: [
+      "Next.js, React & TypeScript frontends",
+      "Secure auth & role-based dashboards",
+      "Interactive catalogs, carts & configurators",
+      "PostgreSQL, Prisma & REST/API layers",
+    ],
+    accent: "#6366f1",
   },
   {
-    icon: ShoppingCart,
-    title: "E-commerce & Booking",
+    icon: BrainCircuit,
+    number: "03",
+    title: "AI Solutions",
     description:
-      "Sites that let customers buy, book, or contact you directly — seamless checkout experiences that drive revenue.",
-    tags: ["Payments", "Booking Systems", "Inventory"],
-    primary: true,
-    accent: "from-violet-500 to-indigo-600",
-    iconBg: "#0d0d14",
+      "Practical AI features embedded directly into real business products—from diagnostic triage and document analysis to predictive scoring workflows.",
+    capabilities: [
+      "Google Gemini & LLM integration",
+      "Document, image & report intelligence",
+      "Multilingual AI user experiences",
+      "Predictive scoring & decision support",
+    ],
+    accent: "#06b6d4",
   },
   {
-    icon: RefreshCw,
-    title: "Website Redesigns",
+    icon: Workflow,
+    number: "04",
+    title: "Business Automation",
     description:
-      "Upgrading outdated sites into modern, premium experiences — same content, completely transformed look and feel.",
-    tags: ["Migration", "Modernization", "Performance"],
-    primary: true,
-    accent: "from-cyan-500 to-blue-600",
-    iconBg: "#0d0d14",
+      "Connected software workflows that eliminate repetitive manual tasks—linking lead capture, CRM pipelines, scheduled notifications, and reporting.",
+    capabilities: [
+      "Automated lead & inquiry routing",
+      "Campaign scheduling & queue control",
+      "CSV/Excel ingestion & validation",
+      "Analytics & delivery monitoring",
+    ],
+    accent: "#10b981",
   },
   {
-    icon: Bot,
-    title: "AI Automation & WhatsApp CRM",
+    icon: BotMessageSquare,
+    number: "05",
+    title: "Chatbot Development",
     description:
-      "Automation systems and WhatsApp-based CRM tools for businesses ready to go further — streamline ops and scale faster.",
-    tags: ["AI Tools", "WhatsApp API", "Automation"],
-    primary: false,
-    accent: "from-emerald-500 to-teal-600",
-    iconBg: "#0d0d14",
+      "Automated customer assistants and official Meta WhatsApp Cloud API messaging systems that answer inquiries, qualify leads, and scale support 24/7.",
+    capabilities: [
+      "Official Meta WhatsApp Cloud API setup",
+      "Dynamic template & variable engines",
+      "Conversational AI support assistants",
+      "Human handoff & escalation flows",
+    ],
+    accent: "#25d366",
+  },
+  {
+    icon: Wrench,
+    number: "06",
+    title: "Custom Digital Solutions",
+    description:
+      "Tailored engineering for specialized business workflows—whether modernizing an outdated digital presence or building interactive product tools from scratch.",
+    capabilities: [
+      "Legacy website modernization & redesigns",
+      "Interactive product & equipment studios",
+      "Third-party payment & map integrations",
+      "Ongoing iteration & technical support",
+    ],
+    accent: "#f97316",
   },
 ];
-
-function ServiceCard({ service, index }: { service: Service; index: number }) {
-  return (
-    <AnimatedSection delay={index * 0.08}>
-      <div
-        className={`group glass rounded-2xl p-6 h-full flex flex-col gap-4 transition-all duration-300 hover:-translate-y-1 cursor-default ${
-          service.primary
-            ? "hover:border-[rgba(59,130,246,0.25)] hover:shadow-[0_8px_40px_rgba(59,130,246,0.08)]"
-            : "opacity-80 hover:opacity-100 hover:border-[rgba(16,185,129,0.25)]"
-        }`}
-        id={`service-card-${index}`}
-      >
-        {/* Icon */}
-        <div
-          className={`w-12 h-12 rounded-xl bg-gradient-to-br ${service.accent} p-0.5 shadow-lg flex-shrink-0`}
-        >
-          <div
-            className="w-full h-full rounded-[10px] flex items-center justify-center text-white service-icon-bg"
-            style={{ background: "var(--bg-surface)" }}
-          >
-            <service.icon size={20} />
-          </div>
-        </div>
-
-        {/* Content */}
-        <div className="flex flex-col gap-2 flex-1">
-          <div className="flex items-center gap-2">
-            <h3 className="font-bold text-lg" style={{ color: "var(--text-primary)" }}>
-              {service.title}
-            </h3>
-            {!service.primary && (
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 rounded-full px-2 py-0.5">
-                Add-on
-              </span>
-            )}
-          </div>
-          <p className="text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>
-            {service.description}
-          </p>
-        </div>
-
-        {/* Tags */}
-        <div className="flex flex-wrap gap-2 mt-auto">
-          {service.tags.map((tag) => (
-            <span
-              key={tag}
-              className="text-[11px] font-medium glass rounded-full px-2.5 py-1"
-              style={{ color: "var(--text-muted)" }}
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-      </div>
-    </AnimatedSection>
-  );
-}
 
 export default function Services() {
   return (
     <section id="services" className="section">
       <div className="container">
-        <div className="text-center mb-14">
+        <div className="divider mb-16" />
+
+        {/* Header */}
+        <div className="max-w-3xl mb-12 md:mb-14">
           <AnimatedSection>
-            <span className="section-label">What We Build</span>
+            <span className="section-label">Capabilities &amp; Services</span>
           </AnimatedSection>
-          <AnimatedSection delay={0.1}>
-            <h2 className="heading-lg mt-2" style={{ color: "var(--text-primary)" }}>
-              Services Built to{" "}
-              <span className="gradient-text">Grow Your Business</span>
+          <AnimatedSection delay={0.08}>
+            <h2 className="heading-lg mt-1 mb-4" style={{ color: "var(--text-primary)" }}>
+              Software Built to Solve{" "}
+              <span className="gradient-text">Real Business Bottlenecks</span>
             </h2>
           </AnimatedSection>
-          <AnimatedSection delay={0.2}>
-            <p
-              className="text-lg max-w-xl mx-auto mt-4"
-              style={{ color: "var(--text-muted)" }}
-            >
-              From simple landing pages to full e-commerce platforms — we design
-              and build whatever your business needs.
+          <AnimatedSection delay={0.14}>
+            <p className="text-base sm:text-lg leading-relaxed" style={{ color: "var(--text-muted)" }}>
+              From customer-facing websites for local businesses and restaurants to
+              full-stack SaaS platforms and AI automation—every system is designed
+              for clarity, performance, and measurable business utility.
             </p>
           </AnimatedSection>
         </div>
 
-        {/* Primary 4 in grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-2 gap-4 mb-4">
-          {services.filter((s) => s.primary).map((service, i) => (
-            <ServiceCard key={service.title} service={service} index={i} />
-          ))}
-        </div>
+        {/* 6-Card Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {services.map((service, index) => {
+            const Icon = service.icon;
+            return (
+              <AnimatedSection key={service.title} delay={index * 0.06}>
+                <article
+                  id={`service-card-${index}`}
+                  className="card-interactive rounded-2xl p-6 sm:p-7 h-full flex flex-col"
+                >
+                  <div className="flex items-center justify-between gap-3 mb-5">
+                    <div
+                      className="w-11 h-11 rounded-xl flex items-center justify-center border"
+                      style={{
+                        background: `${service.accent}14`,
+                        borderColor: `${service.accent}35`,
+                        color: service.accent,
+                      }}
+                    >
+                      <Icon size={20} strokeWidth={1.85} />
+                    </div>
+                    <span
+                      className="font-mono-label text-xs font-semibold tracking-wider"
+                      style={{ color: "var(--text-subtle)" }}
+                    >
+                      {service.number}
+                    </span>
+                  </div>
 
-        {/* Secondary service — full width but narrower */}
-        <div className="max-w-2xl mx-auto">
-          {services.filter((s) => !s.primary).map((service, i) => (
-            <ServiceCard key={service.title} service={service} index={i + 4} />
-          ))}
+                  <h3
+                    className="font-display font-bold text-lg sm:text-xl mb-2.5"
+                    style={{ color: "var(--text-primary)" }}
+                  >
+                    {service.title}
+                  </h3>
+
+                  <p
+                    className="text-sm leading-relaxed mb-5"
+                    style={{ color: "var(--text-muted)" }}
+                  >
+                    {service.description}
+                  </p>
+
+                  <ul className="mt-auto pt-4 border-t space-y-2" style={{ borderColor: "var(--border)" }}>
+                    {service.capabilities.map((cap) => (
+                      <li
+                        key={cap}
+                        className="flex items-start gap-2 text-xs font-medium"
+                        style={{ color: "var(--text-secondary)" }}
+                      >
+                        <Check
+                          size={14}
+                          className="flex-shrink-0 mt-0.5"
+                          style={{ color: service.accent }}
+                          aria-hidden="true"
+                        />
+                        <span>{cap}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              </AnimatedSection>
+            );
+          })}
         </div>
       </div>
     </section>

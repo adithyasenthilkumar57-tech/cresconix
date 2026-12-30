@@ -1,12 +1,48 @@
 "use client";
 
 import AnimatedSection from "./ui/AnimatedSection";
-import { Code2, Zap, Globe } from "lucide-react";
+import { Cpu, ShieldCheck, Lightbulb, Compass, Code2 } from "lucide-react";
 
-const highlights = [
-  { icon: Globe, label: "Global Clients", value: "Local & International" },
-  { icon: Code2, label: "Built From Scratch", value: "No Templates" },
-  { icon: Zap,   label: "Delivery",         value: "Fast Turnaround" },
+const pillars = [
+  {
+    icon: Lightbulb,
+    title: "Business-First Problem Solving",
+    description:
+      "Every design decision and feature starts with the operational bottleneck or growth goal—whether booking tables directly, automating WhatsApp follow-ups, or launching a SaaS product.",
+  },
+  {
+    icon: Code2,
+    title: "Modern Full-Stack Engineering",
+    description:
+      "We build on proven, maintainable technologies—Next.js, React, TypeScript, Tailwind CSS, Node.js, Prisma, and PostgreSQL—giving your business fast, reliable software without template lock-in.",
+  },
+  {
+    icon: Cpu,
+    title: "Practical AI & Automation",
+    description:
+      "Beyond static web pages, we engineer intelligent workflows, Gemini-powered analysis tools, and official Meta WhatsApp Cloud API integrations that reduce manual workload.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Commitment to Craft & Quality",
+    description:
+      "Clean semantic code, responsive layouts across mobile and desktop, accessible keyboard navigation, and thorough pre-launch validation are built into every engagement.",
+  },
+];
+
+const techStack = [
+  "Next.js",
+  "React",
+  "TypeScript",
+  "Tailwind CSS",
+  "Node.js",
+  "Express",
+  "PostgreSQL",
+  "Prisma",
+  "MongoDB",
+  "Google Gemini AI",
+  "Meta Cloud API",
+  "Framer Motion",
 ];
 
 export default function About() {
@@ -15,55 +51,98 @@ export default function About() {
       <div className="container">
         <div className="divider mb-16" />
 
-        <div className="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
-          {/* Text */}
-          <div>
-            <AnimatedSection delay={0}>
-              <span className="section-label">Who We Are</span>
+        {/* Editorial Top Row */}
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start mb-14">
+          <div className="lg:col-span-5">
+            <AnimatedSection>
+              <span className="section-label">
+                <Compass size={13} />
+                About CRESCONIX
+              </span>
             </AnimatedSection>
-            <AnimatedSection delay={0.1}>
-              <h2 className="heading-lg mb-6" style={{ color: "var(--text-primary)" }}>
-                A Studio That Builds Sites
-                <span className="gradient-text"> That Actually Work</span>
+            <AnimatedSection delay={0.08}>
+              <h2 className="heading-lg mt-1" style={{ color: "var(--text-primary)" }}>
+                Building Digital Experiences That{" "}
+                <span className="gradient-text">Help Businesses Grow</span>
               </h2>
-            </AnimatedSection>
-            <AnimatedSection delay={0.2}>
-              <p className="text-lg leading-relaxed mb-5" style={{ color: "var(--text-muted)" }}>
-                CRESCONIX is a technology studio that builds premium websites for
-                businesses that want to look as good as they perform. We combine
-                clean, futuristic design with solid engineering — every site is
-                fast, mobile-ready, and built to convert visitors into customers.
-              </p>
-              <p className="leading-relaxed" style={{ color: "var(--text-muted)" }}>
-                Beyond websites, we also build AI automation and WhatsApp CRM
-                systems for businesses ready to scale their operations.
-              </p>
             </AnimatedSection>
           </div>
 
-          {/* Highlights */}
-          <div className="flex flex-col gap-4">
-            {highlights.map((item, i) => (
-              <AnimatedSection key={item.label} delay={0.1 + i * 0.12} direction="left">
-                <div className="glass rounded-2xl p-6 flex items-center gap-5 group hover:border-blue-500/20 transition-all duration-300 hover:bg-blue-500/5">
-                  <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500/20 to-indigo-500/20 border border-blue-500/20 flex items-center justify-center text-blue-400 group-hover:from-blue-500/30 transition-all">
-                    <item.icon size={22} />
-                  </div>
-                  <div>
-                    <div className="text-xs font-semibold uppercase tracking-widest mb-0.5" style={{ color: "var(--text-muted)" }}>
-                      {item.label}
-                    </div>
-                    <div className="font-bold text-lg" style={{ color: "var(--text-primary)" }}>
-                      {item.value}
-                    </div>
-                  </div>
+          <div className="lg:col-span-7 space-y-5">
+            <AnimatedSection delay={0.12}>
+              <p className="text-base sm:text-lg leading-relaxed" style={{ color: "var(--text-secondary)" }}>
+                CRESCONIX is a focused software development studio specializing in
+                website development, custom web applications, AI-powered solutions,
+                and business automation for startups, restaurants, entrepreneurs, and
+                growing companies.
+              </p>
+            </AnimatedSection>
+            <AnimatedSection delay={0.18}>
+              <p className="text-sm sm:text-base leading-relaxed" style={{ color: "var(--text-muted)" }}>
+                We approach every engagement as software engineering paired with
+                thoughtful product design. Instead of handing clients bloated
+                templates, we architect fast, purposeful interfaces and reliable
+                backend systems tailored directly to how your business operates and
+                converts customers.
+              </p>
+            </AnimatedSection>
+
+            {/* Core Technical Capabilities Strip */}
+            <AnimatedSection delay={0.22}>
+              <div className="pt-2">
+                <div
+                  className="font-mono-label text-[11px] uppercase tracking-wider mb-3"
+                  style={{ color: "var(--text-subtle)" }}
+                >
+                  Core Engineering Stack
                 </div>
-              </AnimatedSection>
-            ))}
+                <div className="flex flex-wrap gap-2">
+                  {techStack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="font-mono-label text-xs px-3 py-1.5 rounded-lg border"
+                      style={{
+                        color: "var(--text-secondary)",
+                        borderColor: "var(--border)",
+                        background: "var(--surface-card)",
+                      }}
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </AnimatedSection>
           </div>
         </div>
 
-        <div className="divider mt-16" />
+        {/* 4 Editorial Discipline Columns */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {pillars.map((item, i) => {
+            const Icon = item.icon;
+            return (
+              <AnimatedSection key={item.title} delay={0.08 * i}>
+                <div
+                  className="surface-card rounded-2xl p-6 h-full flex flex-col border-t-2"
+                  style={{ borderTopColor: "rgba(59, 130, 246, 0.45)" }}
+                >
+                  <div className="w-10 h-10 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 mb-4">
+                    <Icon size={18} strokeWidth={1.85} />
+                  </div>
+                  <h3
+                    className="font-display font-bold text-base mb-2"
+                    style={{ color: "var(--text-primary)" }}
+                  >
+                    {item.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>
+                    {item.description}
+                  </p>
+                </div>
+              </AnimatedSection>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

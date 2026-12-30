@@ -1,137 +1,476 @@
-# ─── Portfolio Projects ────────────────────────────────────────────────────────
-# Edit this file to add, remove or reorder projects.
-# Each project will automatically appear in the Portfolio section.
-#
-# Fields:
-#   title       – Display name of the project
-#   category    – Sub-label shown in the card header
-#   description – Short paragraph (1–2 sentences) describing the project
-#   gradient    – Tailwind gradient classes for the card preview area
-#   accent      – Hex colour used for glow, tags, and "View Live" link
-#   tag         – Industry tag displayed on the card badge
-#   link        – Live URL of the deployed project
-#   emoji       – Visual accent shown in the preview area
-#   isPortfolio – (optional) Set to true to show the "My Portfolio" badge
-
+# ─── Portfolio Projects (Verified Live Deployments & Source Repositories) ─────
 projects:
-  - title: HealixAI
-    category: AI Health Platform
-    description: >
-      AI-powered health assistant with intelligent symptom analysis,
-      personalised wellness insights, and smart consultation flow.
-    gradient: from-emerald-600/30 to-teal-800/30
-    accent: "#10b981"
+  - slug: healixai
+    title: HealixAI
+    tagline: AI-Powered Healthcare & Patient Triage Platform
+    category: AI Healthcare Platform
+    filterGroup: AI & SaaS
     tag: HealthTech
+    accent: "#10b981"
+    status: Live in Production
+    featured: true
     link: https://healixai-phi.vercel.app/
-    emoji: "🏥"
-
-  - title: EduHubX
-    category: Education Platform
+    repoUrl: https://github.com/adithyasenthilkumar57-tech/healixai
+    thumbnail: /projects/thumbnails/healixai.webp
+    screenshot: /projects/screenshots/healixai.webp
     description: >
-      Modern online learning platform with course management, student
-      dashboards, and interactive progress tracking.
-    gradient: from-blue-600/30 to-indigo-800/30
-    accent: "#3b82f6"
-    tag: EdTech
-    link: https://eduhubx-theta.vercel.app/
-    emoji: "📚"
+      Bilingual (English and Tamil) AI healthcare companion combining the CuraAI
+      assistant, symptom triage, medical report interpretation, medicine reminders,
+      and nearby hospital navigation.
+    overview: >
+      HealixAI is a comprehensive patient-facing health assistance web application
+      designed to make early symptom guidance, lab report comprehension, and
+      emergency readiness accessible in both English and Tamil.
+    problem: >
+      Patients frequently struggle to interpret dense clinical lab reports, evaluate
+      symptom urgency before a clinic visit, or access health guidance in their
+      native regional language.
+    solution: >
+      Built an interactive Next.js healthcare platform integrating Google Gemini AI
+      with structured symptom workflows, document report analysis, Recharts vitals
+      tracking, Leaflet hospital mapping, and a bilingual i18next interface.
+    features:
+      - CuraAI 24/7 conversational health companion with English and Tamil (i18next) localization
+      - AI Symptom Checker estimating potential conditions, urgency level, and specialist routing
+      - Medical Report Analyzer translating uploaded lab reports into plain-language summaries
+      - Medicine Reminder scheduler with refill alerts, dosage tracking, and history logs
+      - Interactive Hospital & Clinic Finder with Leaflet map coverage and one-tap Emergency SOS
+      - Personal Health Dashboard visualizing heart rate, blood pressure, BMI, and wellness metrics
+    technologies:
+      - Next.js
+      - React
+      - Google Gemini AI
+      - Tailwind CSS
+      - Framer Motion
+      - Radix UI
+      - Recharts
+      - Leaflet
+      - i18next
+      - Zod
 
-  - title: Titan
-    category: Business Website
-    description: >
-      Bold, premium business website with immersive animations, strong brand
-      identity, and clear conversion funnels.
-    gradient: from-violet-600/30 to-purple-800/30
-    accent: "#8b5cf6"
-    tag: Business
-    link: https://titan-alpha-nine.vercel.app/
-    emoji: "⚡"
-
-  - title: Café Model
-    category: Restaurant & Café
-    description: >
-      Warm, inviting café website with digital menu, online reservations, and
-      beautiful food photography integration.
-    gradient: from-amber-600/30 to-orange-800/30
-    accent: "#f59e0b"
-    tag: Hospitality
-    link: https://cafemodel.vercel.app/
-    emoji: "☕"
-
-  - title: E-commerce Store
-    category: E-commerce
-    description: >
-      Full-featured online store with product filters, cart, secure checkout,
-      and mobile-first responsive design.
-    gradient: from-cyan-600/30 to-blue-800/30
-    accent: "#06b6d4"
-    tag: Retail
-    link: https://ecommerce-adi-alpha.vercel.app/
-    emoji: "🛒"
-
-  - title: Agriculture Platform
-    category: Web Application
-    description: >
-      Modern agriculture management platform connecting farmers with markets,
-      resources, and real-time data insights.
-    gradient: from-green-600/30 to-emerald-800/30
-    accent: "#22c55e"
+  - slug: agricare-ai
+    title: AGRICARE AI
+    tagline: Predictive Crop Outbreak Risk & Sentinel Command Center
+    category: AgriTech Intelligence
+    filterGroup: AI & SaaS
     tag: AgriTech
+    accent: "#22c55e"
+    status: Live in Production
+    featured: true
     link: https://agriculture2-696a.vercel.app/
-    emoji: "🌾"
-
-  - title: FLR Studio
-    category: Business / Landing Page
+    repoUrl: https://github.com/adithyasenthilkumar57-tech/agriculture2
+    thumbnail: /projects/thumbnails/agricare-ai.webp
+    screenshot: /projects/screenshots/agricare-ai.webp
     description: >
-      High-impact business landing page with premium design, smooth animations,
-      and strong conversion-focused layout.
-    gradient: from-rose-600/30 to-pink-800/30
-    accent: "#f43f5e"
-    tag: Business
-    link: https://flr-rouge.vercel.app/
-    emoji: "🚀"
+      Multimodal crop protection and outbreak intelligence platform combining foliar
+      neural pathology scanning, 4-stream risk scoring, 5 km community sentinel
+      alerts, and multilingual AI advisory.
+    overview: >
+      AGRICARE AI serves farmers, agronomists, and state agricultural officers
+      through a unified role-aware intelligence dashboard supporting English, Hindi,
+      Tamil, and Marathi.
+    problem: >
+      Crop diseases spread rapidly across neighboring farms when foliar pathology
+      diagnosis is delayed and regional agricultural stakeholders lack shared
+      geo-fenced early-warning alerts.
+    solution: >
+      Engineered a full-stack Next.js and MongoDB command center powered by Google
+      Gemini AI (`Ask AIRA`), combining visual leaf diagnostics, weather and soil
+      stress streams, and Leaflet spatial sentinel mapping.
+    features:
+      - Continuous 4-stream Outbreak Risk Index combining leaf neural pathology, weather, soil stress, and spatial density
+      - AI Outbreak Scan module for foliar specimen classification and pathogen assessment
+      - 5 km geo-fenced Community Sentinel Alerts and interactive regional severity map
+      - Ask AIRA Gemini AI expert assistant plus structured agronomist escalation workflows
+      - Multi-role switching across Farmer, State Agri Officer, Agronomist, and System Admin views
+      - Multilingual support in English, Hindi, Tamil, and Marathi
+    technologies:
+      - Next.js
+      - React
+      - Google Gemini AI
+      - MongoDB / Mongoose
+      - Tailwind CSS
+      - Chart.js
+      - Leaflet
+      - JWT Auth
 
-  - title: WhatsApp Automation
-    category: Automation Tool
-    description: >
-      WhatsApp CRM & automation platform for businesses — streamline customer
-      communication and scale operations.
-    gradient: from-green-700/30 to-teal-800/30
-    accent: "#25d366"
+  - slug: nexeon-whatsapp-crm
+    title: Nexeon WhatsApp CRM
+    tagline: Official Meta Cloud API Messaging & Campaign Automation Platform
+    category: WhatsApp CRM & Automation
+    filterGroup: Automation
     tag: Automation
+    accent: "#25d366"
+    status: Live in Production
+    featured: true
     link: https://whatsapp-automation-five-alpha.vercel.app/
-    emoji: "💬"
-
-  - title: Fitness Studio Website
-    category: Business Website
+    repoUrl: https://github.com/adithyasenthilkumar57-tech/whatsapp-automation
+    thumbnail: /projects/thumbnails/nexeon-whatsapp-crm.webp
+    screenshot: /projects/screenshots/nexeon-whatsapp-crm.webp
     description: >
-      Premium fitness studio website with class schedules, trainer profiles, and
-      a seamless booking experience.
-    gradient: from-orange-600/30 to-red-800/30
-    accent: "#f97316"
-    tag: Fitness
-    link: https://website-gules-pi-63.vercel.app/
-    emoji: "💪"
+      Full-stack WhatsApp CRM and messaging automation platform enabling businesses
+      to import contacts, build dynamic message templates, run scheduled campaigns,
+      and track delivery analytics via Meta Cloud API.
+    overview: >
+      Nexeon WhatsApp CRM provides a clean, security-hardened SaaS workspace for
+      businesses to manage customer communication pipelines without manual spreadsheet
+      blasts or fragmented tools.
+    problem: >
+      Growing businesses often rely on manual copy-paste WhatsApp outreach that lacks
+      personalization variables, opt-in contact hygiene, scheduled execution, and
+      per-message delivery visibility.
+    solution: >
+      Architected a decoupled React + Vite client and Express + Prisma PostgreSQL
+      backend integrating the official Meta WhatsApp Cloud API, AES-256 encrypted token
+      storage, Redis queuing support, and Recharts analytics.
+    features:
+      - Multi-step Campaign Wizard with instant or scheduled launch and pause/resume/stop controls
+      - Dynamic Template Engine supporting live WhatsApp previews and variable substitution ({{name}}, {{business}})
+      - CSV/XLS/XLSX Contact Importer with column mapping, duplicate detection, and tag segmentation
+      - Real-time Analytics Dashboard tracking sent volume, delivery success rates, and failure logs
+      - Role-based Admin Panel with user permissions, audit logs, and Meta API connection diagnostics
+      - JWT authentication, bcrypt hashing, rate limiting, and AES-256 encrypted API token storage
+    technologies:
+      - React
+      - Vite
+      - Tailwind CSS
+      - Zustand
+      - Recharts
+      - Node.js / Express
+      - Prisma ORM
+      - PostgreSQL
+      - Redis
+      - Meta Cloud API
 
-  - title: AI Portfolio
-    category: Portfolio Website
+  - slug: freelancer-lead-radar
+    title: Freelancer Lead Radar
+    tagline: AI-Powered Client Discovery & Outreach Pipeline SaaS
+    category: AI Lead Discovery SaaS
+    filterGroup: AI & SaaS
+    tag: SaaS / AI
+    accent: "#10b981"
+    status: Live in Production
+    featured: true
+    link: https://flr-rouge.vercel.app/
+    repoUrl: https://github.com/adithyasenthilkumar57-tech/flr
+    thumbnail: /projects/thumbnails/freelancer-lead-radar.webp
+    screenshot: /projects/screenshots/freelancer-lead-radar.webp
     description: >
-      Futuristic AI-powered developer portfolio showcasing projects, skills, and
-      professional experience with stunning UI.
-    gradient: from-indigo-600/30 to-blue-800/30
-    accent: "#6366f1"
-    tag: Portfolio
+      AI client-discovery platform designed for freelancers and agencies to uncover
+      business opportunities, score lead fit, generate tailored outreach, and manage
+      deals in a drag-and-drop Kanban pipeline.
+    overview: >
+      Freelancer Lead Radar (LeadRadar) unifies automated prospect intelligence,
+      match scoring, cold-outreach drafting, and CRM pipeline management inside a
+      focused dark-mode TypeScript web application.
+    problem: >
+      Independent developers and boutique agencies spend hours manually auditing local
+      business websites for gaps instead of focusing on qualified prospects ready for
+      redesign or automation services.
+    solution: >
+      Developed a Next.js and TypeScript SaaS application featuring interactive match
+      scoring profiles, drag-and-drop pipeline tracking built with @dnd-kit, Zustand
+      state management, and Recharts pipeline visualization.
+    features:
+      - Continuous AI Radar Discovery feed surfacing businesses with actionable web and digital gaps
+      - Automated Match Scoring ranking each discovered lead against agency skills and target industries
+      - One-click personalized outreach drafting grounded in each prospect's intelligence profile
+      - Interactive drag-and-drop Kanban CRM pipeline built with @dnd-kit
+      - Conversion and pipeline analytics powered by Recharts
+    technologies:
+      - Next.js
+      - TypeScript
+      - React
+      - Tailwind CSS
+      - Framer Motion
+      - "@dnd-kit"
+      - Zustand
+      - Recharts
+
+  - slug: sitelens-ai
+    title: SiteLens AI
+    tagline: AI-Powered Website Intelligence, SEO & UX Audit Platform
+    category: AI Website Intelligence
+    filterGroup: AI & SaaS
+    tag: DevTools / AI
+    accent: "#7c3aed"
+    status: Live in Production
+    featured: true
     link: https://ai-portfolio-f3r7.vercel.app/
-    emoji: "🤖"
-
-  - title: Personal Portfolio
-    category: Portfolio Website
+    repoUrl: https://github.com/adithyasenthilkumar57-tech/ai-portfolio
+    thumbnail: /projects/thumbnails/sitelens-ai.webp
+    screenshot: /projects/screenshots/sitelens-ai.webp
     description: >
-      Sleek, modern developer portfolio — the work behind CRESCONIX. Clean
-      design, real projects, real story.
-    gradient: from-pink-600/30 to-rose-800/30
-    accent: "#ec4899"
+      Intelligent website diagnostics suite evaluating Core Web Vitals, technical
+      SEO, visual design hierarchy, accessibility compliance, and conversion UX from a
+      single URL scan.
+    overview: >
+      SiteLens AI combines eight diagnostic intelligence pillars into a unified,
+      visual audit report interface engineered with Next.js, Framer Motion, Three.js /
+      React Three Fiber, and Recharts.
+    problem: >
+      Founders and product teams often scatter website audits across disconnected SEO
+      crawlers, speed tests, and manual UX reviews without clear prioritization.
+    solution: >
+      Built an interactive web intelligence interface presenting unified Performance,
+      SEO, UX, Design, Accessibility, Conversion, and Trust & Security scoring modules
+      with ranked remediation workflows.
+    features:
+      - 8-module diagnostics suite covering Performance, SEO, Design, UX, Accessibility, Conversion, Security, and AI Recommendations
+      - Single-URL audit workflow with side-by-side comparison and historical scan views
+      - Interactive visual scorecards and diagnostic charts built with Recharts
+      - Spatial WebGL visual effects powered by Three.js and React Three Fiber
+    technologies:
+      - Next.js
+      - React
+      - Tailwind CSS
+      - Framer Motion
+      - Three.js / R3F
+      - Recharts
+      - Lucide Icons
+
+  - slug: eduhubx
+    title: EduHub N-GAPPLE
+    tagline: AI-Powered Learning Ecosystem & Adaptive Study Platform
+    category: AI Learning Ecosystem
+    filterGroup: AI & SaaS
+    tag: EdTech
+    accent: "#6366f1"
+    status: Live in Production
+    featured: false
+    link: https://eduhubx-theta.vercel.app/
+    repoUrl: https://github.com/adithyasenthilkumar57-tech/eduhubx
+    thumbnail: /projects/thumbnails/eduhubx.webp
+    screenshot: /projects/screenshots/eduhubx.webp
+    description: >
+      Comprehensive AI-driven education ecosystem featuring the LIK AI Learning
+      Companion, a predictive AI Learning Twin, spaced-repetition flashcards, adaptive
+      quizzes, study rooms, and gamification.
+    overview: >
+      EduHub N-GAPPLE brings adaptive study workflows, collaborative study rooms, and
+      multilingual AI tutoring together inside a modular dark-mode web platform.
+    problem: >
+      Standard online learning portals deliver static videos and generic question
+      banks without adapting to individual knowledge gaps, retention curves, or
+      collaborative study habits.
+    solution: >
+      Designed and built a multi-module Next.js learning ecosystem centered around an
+      AI Learning Twin dashboard, adaptive flashcards, collaborative Pomodoro study
+      rooms, and XP progression mechanics.
+    features:
+      - LIK AI Learning Companion and predictive AI Learning Twin identifying weak subject areas
+      - Smart Flashcards with spaced-repetition scheduling and adaptive quiz generation
+      - Collaborative Study Rooms featuring shared whiteboards and Pomodoro timers
+      - Gamification engine with daily XP, streaks, badges, and leaderboards
+      - Deep study heatmaps and multilingual learning support across English and Indian regional languages
+    technologies:
+      - Next.js
+      - React
+      - Tailwind CSS
+      - Lucide Icons
+
+  - slug: velvet-bean
+    title: Velvet Bean
+    tagline: Luxury Artisan Coffee House & Fine Dining Digital Experience
+    category: Hospitality & Fine Dining
+    filterGroup: E-Commerce & Hospitality
+    tag: Hospitality
+    accent: "#f59e0b"
+    status: Live in Production
+    featured: true
+    link: https://cafemodel.vercel.app/
+    repoUrl: https://github.com/adithyasenthilkumar57-tech/cafemodel
+    thumbnail: /projects/thumbnails/velvet-bean.webp
+    screenshot: /projects/screenshots/velvet-bean.webp
+    description: >
+      Editorial hospitality web experience for a specialty coffee house and fine
+      dining brand featuring signature roast matching, curated menus, story timelines,
+      gallery showcases, and table booking flows.
+    overview: >
+      Velvet Bean pairs luxury editorial typography and warm atmospheric visual craft
+      with practical hospitality conversion journeys—table reservations, online
+      ordering, catering inquiries, and interactive roast discovery.
+    problem: >
+      Independent cafés and fine dining venues frequently rely on generic social links
+      or static PDFs that fail to convey brand craftsmanship or convert visitors into
+      direct table bookings.
+    solution: >
+      Created a custom Next.js hospitality platform using Framer Motion editorial
+      transitions, Swiper gallery showcases, and React Hook Form booking and catering
+      workflows.
+    features:
+      - Editorial brand storytelling timeline and farm-to-cup craft presentation
+      - Interactive Signature Roast Match finder and categorized Culinary & Roast menu
+      - Direct Table Reservation, Online Ordering, Events, and Catering inquiry flows
+      - Responsive visual gallery powered by Swiper and Framer Motion animations
+    technologies:
+      - Next.js
+      - React
+      - Tailwind CSS
+      - Framer Motion
+      - Swiper
+      - React Hook Form
+      - Lucide Icons
+
+  - slug: titan-fit
+    title: TITAN FIT
+    tagline: Commercial Gym Equipment Ecosystem & 360 Custom Studio
+    category: Fitness & Configurator
+    filterGroup: Web Platforms
+    tag: Fitness Tech
+    accent: "#ef4444"
+    status: Live in Production
+    featured: false
+    link: https://titan-alpha-nine.vercel.app/
+    repoUrl: https://github.com/adithyasenthilkumar57-tech/titan
+    thumbnail: /projects/thumbnails/titan-fit.webp
+    screenshot: /projects/screenshots/titan-fit.webp
+    description: >
+      Industrial B2B commercial gym equipment platform featuring categorized strength
+      and cardio lines, an interactive TITAN Studio frame and upholstery configurator,
+      and custom gym-set quote building.
+    overview: >
+      TITAN FIT showcases a full commercial fitness hardware catalog alongside an
+      interactive equipment set builder allowing gym owners to customize machine
+      lineups, steel frame finishes, and upholstery colors before requesting a quote.
+    problem: >
+      Commercial gym equipment buyers need to evaluate biomechanics series, visualize
+      finish combinations, and assemble multi-machine facility packages without back-and-forth
+      PDF catalogs.
+    solution: >
+      Engineered a high-contrast TypeScript and Next.js showcase with structured machine
+      category navigation, the interactive TITAN Studio custom set configurator, and
+      WhatsApp quote handoff.
+    features:
+      - Categorized catalog across Pin Loaded, Plate Loaded, Cable Cross, Cardio, and Benches & Racks
+      - Interactive TITAN Studio configurator for machine selection, frame finishes, and upholstery materials
+      - Custom Gym Set builder ("Your Set") with direct WhatsApp consultation routing
+      - TITAN 360 lifecycle overview covering equipment, maintenance care, and facility tracking
+    technologies:
+      - Next.js
+      - TypeScript
+      - React
+      - Tailwind CSS
+
+  - slug: gourmet
+    title: Gourmet.
+    tagline: Modern Culinary Ordering & Table Reservation Web Experience
+    category: Restaurant & Ordering
+    filterGroup: E-Commerce & Hospitality
+    tag: Food & Dining
+    accent: "#f97316"
+    status: Live in Production
+    featured: false
+    link: https://website-gules-pi-63.vercel.app/
+    repoUrl: https://github.com/adithyasenthilkumar57-tech/website
+    thumbnail: /projects/thumbnails/gourmet.webp
+    screenshot: /projects/screenshots/gourmet.webp
+    description: >
+      Clean restaurant and online food-ordering web application featuring categorized
+      signature dishes, interactive shopping cart controls, full menu browsing, and
+      table reservation journeys.
+    overview: >
+      Gourmet. delivers a conversion-focused dining and online ordering experience built
+      with Next.js, TypeScript, and Tailwind CSS, balancing appetizing dish presentation
+      with frictionless cart and booking actions.
+    problem: >
+      Restaurants lose high-margin direct orders and table reservations when customers
+      are forced onto cluttered third-party aggregators or slow mobile menus.
+    solution: >
+      Built a crisp Next.js restaurant storefront with interactive dish cards, live cart
+      state counter, categorized menu filtering, opening-hours clarity, and direct table
+      booking CTAs.
+    features:
+      - Trending signature dishes showcase with category tags, pricing, and instant Add to Cart actions
+      - Interactive order bag counter and streamlined online ordering entry points
+      - Dual conversion CTAs supporting both Full Menu exploration and Table Booking
+      - Complete restaurant info architecture covering brand story, opening hours, and contact details
+    technologies:
+      - Next.js
+      - TypeScript
+      - React
+      - Tailwind CSS
+      - React Compiler
+      - Lucide Icons
+
+  - slug: trendaura
+    title: TrendAura
+    tagline: Men's Formal Footwear E-Commerce Storefront
+    category: Luxury Footwear E-Commerce
+    filterGroup: E-Commerce & Hospitality
+    tag: E-Commerce
+    accent: "#d97706"
+    status: Live in Production
+    featured: false
+    link: https://ecommerce-adi-alpha.vercel.app/
+    repoUrl: https://github.com/adithyasenthilkumar57-tech/ecommerceAdi
+    thumbnail: /projects/thumbnails/trendaura.webp
+    screenshot: /projects/screenshots/trendaura.webp
+    description: >
+      Minimalist men's formal footwear e-commerce storefront featuring curated style
+      collections, category filtering across Oxfords, Loafers, and Boots, a slide-out
+      shopping bag, and live subtotal calculation.
+    overview: >
+      TrendAura pairs warm editorial luxury typography with responsive client-side
+      e-commerce interactions built cleanly with semantic HTML, Tailwind CSS, and
+      modular vanilla JavaScript.
+    problem: >
+      Boutique fashion and footwear brands need an elevated, distraction-free shopping
+      interface that highlights craftsmanship while keeping filtering and cart updates
+      instant on mobile and desktop.
+    solution: >
+      Crafted a fast, zero-bloat e-commerce frontend featuring collection browsing,
+      style-tab filtering, promotional countdown timer, slide-over shopping bag drawer,
+      and newsletter club signup.
+    features:
+      - Interactive style category filter pills (All Styles, Oxfords, Loafers, Boots)
+      - Slide-over Shopping Bag drawer with real-time item updates and subtotal calculation
+      - Featured collection showcase with sale badges and countdown promotion block
+      - Lightweight vanilla JavaScript and Tailwind CSS architecture with responsive layouts
+    technologies:
+      - HTML5
+      - Tailwind CSS
+      - JavaScript
+      - Responsive UI
+
+  - slug: adithya-portfolio
+    title: Adithya Portfolio
+    tagline: Creative Developer, AI/ML & Interactive UI Portfolio
+    category: Creative Engineering Portfolio
+    filterGroup: Web Platforms
     tag: Portfolio
-    link: https://adithyasenthilkumar57-tech.github.io/portfolio2/
-    emoji: "🎨"
+    accent: "#3b82f6"
+    status: Live in Production
+    featured: false
     isPortfolio: true
+    link: https://adithyasenthilkumar57-tech.github.io/portfolio2/
+    repoUrl: https://github.com/adithyasenthilkumar57-tech/portfolio2
+    thumbnail: /projects/thumbnails/adithya-portfolio.webp
+    screenshot: /projects/screenshots/adithya-portfolio.webp
+    description: >
+      Founder portfolio of Adithya Senthilkumar showcasing AI & Machine Learning
+      engineering, interactive frontend architecture, UI/UX design capabilities, and
+      featured digital products.
+    overview: >
+      Built as the personal engineering showcase behind CRESCONIX, this portfolio
+      presents Adithya Senthilkumar's technical background, core disciplines, and
+      live product innovations with fluid Framer Motion interactions.
+    problem: >
+      Technical founders need a credible, interactive digital space to present both
+      AI/ML engineering depth and visual UI craftsmanship to prospective clients and
+      collaborators.
+    solution: >
+      Designed and deployed a Next.js and Framer Motion portfolio featuring
+      structured biography sections, skill matrices, featured innovation cards, theme
+      switching, and direct contact pathways.
+    features:
+      - Clean editorial layout detailing AI & ML engineering background and technical skills
+      - Featured work showcase linking live product deployments including OPS 3.0, Clearway AI, and Cresconix
+      - Smooth section navigation, dark/light theme support, and responsive mobile ergonomics
+      - Direct contact integrations via WhatsApp, GitHub, and LinkedIn
+    technologies:
+      - Next.js
+      - React
+      - Tailwind CSS
+      - Framer Motion
+      - Lucide Icons

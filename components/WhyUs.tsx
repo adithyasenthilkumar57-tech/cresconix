@@ -1,44 +1,58 @@
 "use client";
 
 import AnimatedSection from "./ui/AnimatedSection";
-import { Layers, Zap, User, Gem } from "lucide-react";
+import {
+  Cpu,
+  Layers,
+  Briefcase,
+  Smartphone,
+  Server,
+  Bot,
+  MessageSquare,
+} from "lucide-react";
 
-const reasons = [
+const strengths = [
+  {
+    icon: Cpu,
+    title: "Modern Technology Stack",
+    description:
+      "Built with Next.js, React, TypeScript, Tailwind CSS, Node.js, and modern databases for long-term maintainability and fast page loads.",
+  },
   {
     icon: Layers,
-    title: "Custom-Built, Not Templated",
+    title: "Custom-Built Solutions",
     description:
-      "Every site is designed for your business specifically — no Wix templates, no copy-pasted layouts. You get a site that feels uniquely yours.",
-    color: "text-blue-400",
-    bg: "from-blue-500/15 to-blue-600/5",
-    border: "rgba(59,130,246,0.2)",
+      "Every layout, component, and workflow is engineered specifically around your brand and product requirements—never cookie-cutter templates.",
   },
   {
-    icon: Zap,
-    title: "Fast Turnaround",
+    icon: Briefcase,
+    title: "Business-Oriented Development",
     description:
-      "Modern tools mean faster delivery without cutting corners. Get your first design concepts in 48 hours and go live in days, not months.",
-    color: "text-yellow-400",
-    bg: "from-yellow-500/15 to-orange-500/5",
-    border: "rgba(234,179,8,0.2)",
+      "We structure interfaces around real customer actions: quote requests, table bookings, product discovery, and streamlined operations.",
   },
   {
-    icon: User,
-    title: "Founder-Led",
+    icon: Smartphone,
+    title: "Responsive Interfaces",
     description:
-      "You work directly with the person building your site — no account managers, no middlemen. Direct communication, better results.",
-    color: "text-violet-400",
-    bg: "from-violet-500/15 to-purple-600/5",
-    border: "rgba(139,92,246,0.2)",
+      "Consistent usability, clean typography, and crisp layouts engineered across smartphones, tablets, laptops, and large monitors.",
   },
   {
-    icon: Gem,
-    title: "Premium Design Standard",
+    icon: Server,
+    title: "Scalable Architecture",
     description:
-      "Dark, modern, glassmorphism-inspired aesthetic that stands out in any industry. Your site will look premium from day one.",
-    color: "text-cyan-400",
-    bg: "from-cyan-500/15 to-blue-600/5",
-    border: "rgba(6,182,212,0.2)",
+      "Modular components, clean data schemas, and typed APIs designed so your application can expand cleanly as your business grows.",
+  },
+  {
+    icon: Bot,
+    title: "AI & Automation Capabilities",
+    description:
+      "Hands-on experience shipping Gemini AI integrations, diagnostic tools, and official WhatsApp CRM automation platforms.",
+  },
+  {
+    icon: MessageSquare,
+    title: "Clear Communication",
+    description:
+      "Direct founder-led collaboration from initial discovery through deployment, with transparent milestones and zero agency middlemen.",
   },
 ];
 
@@ -46,64 +60,60 @@ export default function WhyUs() {
   return (
     <section id="why-us" className="section">
       <div className="container">
-        {/* Heading */}
-        <div className="text-center mb-14">
+        <div className="divider mb-16" />
+
+        <div className="max-w-3xl mb-12">
           <AnimatedSection>
-            <span className="section-label">Why CRESCONIX</span>
+            <span className="section-label">Why Choose CRESCONIX</span>
           </AnimatedSection>
-          <AnimatedSection delay={0.1}>
-            <h2 className="heading-lg mt-2" style={{ color: "var(--text-primary)" }}>
-              Built Different.{" "}
-              <span className="gradient-text">By Design.</span>
+          <AnimatedSection delay={0.08}>
+            <h2 className="heading-lg mt-1 mb-4" style={{ color: "var(--text-primary)" }}>
+              Engineering Rigor Meets{" "}
+              <span className="gradient-text">Commercial Clarity</span>
             </h2>
           </AnimatedSection>
-          <AnimatedSection delay={0.2}>
-            <p
-              className="text-lg max-w-xl mx-auto mt-4"
-              style={{ color: "var(--text-muted)" }}
-            >
-              We&apos;re not another agency. We&apos;re a focused studio that does one
-              thing exceptionally well: building websites that convert.
+          <AnimatedSection delay={0.14}>
+            <p className="text-base sm:text-lg leading-relaxed" style={{ color: "var(--text-muted)" }}>
+              We focus on building reliable, modern software and digital products that
+              represent your company well and perform cleanly in production.
             </p>
           </AnimatedSection>
         </div>
 
-        {/* Cards */}
-        <div className="grid sm:grid-cols-2 gap-4">
-          {reasons.map((item, i) => (
-            <AnimatedSection key={item.title} delay={i * 0.1}>
-              <div
-                className="group glass rounded-2xl p-7 h-full flex flex-col gap-4 transition-all duration-300 hover:-translate-y-1 cursor-default"
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLDivElement).style.borderColor = item.border;
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLDivElement).style.borderColor = "";
-                }}
-                id={`why-card-${i}`}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {strengths.map((item, i) => {
+            const Icon = item.icon;
+            const isWideLast = i === strengths.length - 1;
+            return (
+              <AnimatedSection
+                key={item.title}
+                delay={i * 0.05}
+                className={isWideLast ? "sm:col-span-2 lg:col-span-3" : ""}
               >
-                {/* Icon */}
                 <div
-                  className={`w-12 h-12 rounded-xl bg-gradient-to-br ${item.bg} border flex items-center justify-center flex-shrink-0 transition-all duration-300`}
-                  style={{ borderColor: item.border }}
+                  id={`why-card-${i}`}
+                  className={`card-interactive rounded-2xl p-6 h-full flex ${
+                    isWideLast ? "flex-col sm:flex-row sm:items-center gap-5" : "flex-col gap-4"
+                  }`}
                 >
-                  <item.icon size={22} className={item.color} />
+                  <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 flex-shrink-0">
+                    <Icon size={19} strokeWidth={1.85} />
+                  </div>
+                  <div>
+                    <h3
+                      className="font-display font-bold text-base sm:text-lg mb-1.5"
+                      style={{ color: "var(--text-primary)" }}
+                    >
+                      {item.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>
+                      {item.description}
+                    </p>
+                  </div>
                 </div>
-
-                <div>
-                  <h3
-                    className="font-bold text-lg mb-2 transition-colors"
-                    style={{ color: "var(--text-primary)" }}
-                  >
-                    {item.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>
-                    {item.description}
-                  </p>
-                </div>
-              </div>
-            </AnimatedSection>
-          ))}
+              </AnimatedSection>
+            );
+          })}
         </div>
       </div>
     </section>
